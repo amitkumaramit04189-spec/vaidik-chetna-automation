@@ -1,18 +1,38 @@
 
-name: Vaidik Chetna Daily Automation
+name: Vaidik Chetna Daily Script
 
 on:
   workflow_dispatch:
   schedule:
     - cron: '30 3 * * *'
 
+permissions:
+  contents: read
+
 jobs:
   daily:
     runs-on: ubuntu-latest
     steps:
-      - name: Start Automation
+      - name: Create Hindi devotional script
         run: |
-          echo "Vaidik Chetna Automation Started"
-          echo "Daily Hindi devotional Shorts workflow"
-          date
-          
+          mkdir -p output
+          cat > output/script.txt <<'EOF'
+          शीर्षक: सनातन धर्म की सुंदर सीख
+
+          क्या आप जानते हैं कि हमारे जीवन में
+          अच्छे कर्मों का कितना महत्व है?
+
+          भगवद्गीता हमें सिखाती है कि
+          हमें अपना कर्म ईमानदारी से करना चाहिए।
+
+          फल की चिंता छोड़कर सही मार्ग पर चलें।
+          यही जीवन की सच्ची सीख है।
+
+          जय श्री कृष्ण!
+          EOF
+
+      - name: Save script
+        uses: actions/upload-artifact@v4
+        with:
+          name: vaidik-chetna-script
+          path: output/script.txt
