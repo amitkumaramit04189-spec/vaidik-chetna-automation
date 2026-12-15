@@ -1,0 +1,18 @@
+
+name: Vaidik Chetna Daily Automation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * *'
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start Automation
+        run: |
+          echo "Vaidik Chetna Automation Started"
+          echo "Daily Hindi devotional Shorts workflow"
+          date
+          
